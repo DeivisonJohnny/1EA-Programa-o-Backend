@@ -9,13 +9,14 @@ Sistema de gerenciamento educacional desenvolvido com Django para administraçã
 
 ## 🚀 Como executar o projeto
 
-### 1. Clone ou navegue até o diretório do projeto
+### 1. Clone o repositório
 
 ```bash
-cd /home/johnny/Documentos/sector-education
+git clone <url-do-repositorio>
+cd sector-education
 ```
 
-### 2. Instale as dependências (se necessário)
+### 2. Instale as dependências
 
 ```bash
 pip install django
@@ -33,11 +34,6 @@ python3 manage.py migrate
 ```bash
 python3 manage.py createsuperuser
 ```
-
-**Credenciais padrão já configuradas:**
-- **Usuário:** admin
-- **Senha:** admin123
-- **Email:** admin@example.com
 
 ### 5. Inicie o servidor de desenvolvimento
 
@@ -64,10 +60,6 @@ Pressione **Ctrl + C** no terminal
 - Cadastro, edição e exclusão de **Cursos**
 - Relacionamento entre alunos e cursos (matrícula)
 - Gerenciamento de usuários e permissões
-
-**Credenciais de acesso:**
-- Usuário: `admin`
-- Senha: `admin123`
 
 **Funcionalidades:**
 - Busca de alunos por nome, sobrenome ou email
