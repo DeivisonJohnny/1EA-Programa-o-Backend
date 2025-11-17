@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Cursos</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        ul { list-style-type: none; padding: 0; }
+        li.curso { background: #f0f8ff; border: 1px solid #cce; margin-bottom: 10px; padding: 15px; }
+        strong { font-size: 1.2em; }
+        a { color: #007bff; text-decoration: none; margin-right: 15px; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Cursos Oferecidos</h1>
+
+    <p><a href="{% url 'core:lista_alunos' %}">Ver Lista de Alunos</a></p>
+
+    <ul class="lista-cursos">
+        {% for curso in cursos %}
+            <li class="curso">
+                <strong>{{ curso.titulo }}</strong>
+                <p>{{ curso.descricao|default:"Sem descrição." }}</p>
+
+                <p>Total de alunos: {{ curso.alunos.count }}</p>
+            </li>
+        {% empty %}
+            <li>Nenhum curso cadastrado no sistema.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

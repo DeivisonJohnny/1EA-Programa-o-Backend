@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alunos</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        ul { list-style-type: none; padding: 0; }
+        li.aluno { background: #f0fff0; border: 1px solid #cec; margin-bottom: 10px; padding: 15px; }
+        strong { font-size: 1.2em; }
+        a { color: #007bff; text-decoration: none; margin-right: 15px; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Alunos</h1>
+
+    <p><a href="{% url 'core:lista_cursos' %}">Ver Lista de Cursos</a></p>
+
+    <ul class="lista-alunos">
+        {% for aluno in alunos %}
+            <li class="aluno">
+                <strong>{{ aluno.nome }} {{ aluno.sobrenome }}</strong>
+                <p>Email: {{ aluno.email }}</p>
+
+                <p>Cursos matriculados:
+                    {% if aluno.cursos.all %}
+                        {% for curso in aluno.cursos.all %}
+                            {{ curso.titulo }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        Nenhum curso matriculado
+                    {% endif %}
+                </p>
+            </li>
+        {% empty %}
+            <li>Nenhum aluno cadastrado no sistema.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
